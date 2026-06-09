@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Klassenhausaufgaben + Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #eee;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #ff6600, #ff4400);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #0f0f1a;
+            border: none;
+            padding: 12px 24px;
+            color: white;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #ff6600;
+            color: black;
+            font-weight: bold;
+        }
+
+        .tab-btn:hover {
+            background: #ff8844;
+            color: black;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(30, 30, 50, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ff8844;
+        }
+
+        .card-meta {
+            font-size: 0.8em;
+            color: #aaa;
+        }
+
+        .card-content {
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background: #ff6600;
+            border: none;
+            padding: 8px 16px;
+            color: black;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #ff8844;
+            transform: scale(1.02);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            background: #1a1a2e;
+            border: 1px solid #ff6600;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .subject-badge {
+            display: inline-block;
+            background: #ff6600;
+            color: black;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .comments-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+
+        .comment {
+            background: #1a1a2e;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #ff8844;
+            font-size: 0.9em;
+        }
+
+        .comment-text {
+            margin-top: 5px;
+        }
+
+        .file-item {
+            background: #1a1a2e;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .admin-table th {
+            background: #ff6600;
+            color: black;
+        }
+
+        .flex {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .login-box {
+            max-width: 450px;
+            margin: 80px auto;
+            background: rgba(30,30,50,0.95);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .register-link {
+            margin-top: 15px;
+            color: #ff8844;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .register-link:hover {
+            color: #ffaa66;
+        }
+
+        /* Chat styles */
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            background: #0f0f1a;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .chat-message {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            background: #1a1a2e;
+            border-radius: 10px;
+            word-wrap: break-word;
+        }
+
+        .chat-message strong {
+            color: #ff8844;
+        }
+
+        .chat-message small {
+            color: #888;
+            font-size: 10px;
+            margin-left: 10px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-box">
+        <h2>📚 Klassenhausaufgaben + Chat</h2>
+        <p style="margin: 10px 0; color: #ff8844;">Anmelden oder registrieren</p>
+        
+        <div id="loginForm">
+            <div class="form-group">
+                <input type="text" id="loginName" placeholder="Dein Name">
+            </div>
+            <div class="form-group">
+                <input type="password" id="loginPassword" placeholder="Dein Passwort">
+            </div>
+            <button class="btn" onclick="login()">Anmelden</button>
+            <div class="register-link" onclick="showRegister()">🔑 Noch keinen Account? Hier registrieren</div>
+        </div>
+
+        <div id="registerForm" style="display: none;">
+            <div class="form-group">
+                <input type="text" id="regName" placeholder="Dein Name">
+            </div>
+            <div class="form-group">
+                <input type="password" id="regPassword" placeholder="Dein Passwort (mind. 4 Zeichen)">
+            </div>
+            <div class="form-group">
+                <input type="password" id="regPasswordConfirm" placeholder="Passwort wiederholen">
+            </div>
+            <button class="btn" onclick="register()">Registrieren</button>
+            <div class="register-link" onclick="showLogin()">◀ Zurück zum Login</div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display: none;">
+        <div class="container">
+            <div class="header">
+                <h1>📚 Klassenhausaufgaben + Chat</h1>
+                <p>Hausaufgaben teilen, gemeinsam lernen, chatten</p>
+                <div style="margin-top: 10px;">
+                    <span id="userNameDisplay" style="background: rgba(0,0,0,0.3); padding: 5px 15px; border-radius: 20px;"></span>
+                    <button class="btn" style="margin-left: 10px; padding: 5px 10px;" onclick="logout()">Abmelden</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="feed">📖 Feed</button>
+                <button class="tab-btn" data-tab="post">✏️ Post erstellen</button>
+                <button class="tab-btn" data-tab="files">📁 Dateien</button>
+                <button class="tab-btn" data-tab="chat">💬 Chat</button>
+                <button class="tab-btn" data-tab="admin" id="adminTabBtn" style="display: none;">⚙️ Admin Panel</button>
+            </div>
+
+            <!-- Feed Tab -->
+            <div id="feedTab" class="tab-content active">
+                <div class="card">
+                    <div class="flex">
+                        <select id="subjectFilter">
+                            <option value="all">Alle Fächer</option>
+                            <option value="Mathe">📐 Mathe</option>
+                            <option value="Deutsch">📖 Deutsch</option>
+                            <option value="Englisch">🇬🇧 Englisch</option>
+                            <option value="Physik">⚡ Physik</option>
+                            <option value="Chemie">🧪 Chemie</option>
+                            <option value="Bio">🧬 Biologie</option>
+                            <option value="Geschichte">🏛️ Geschichte</option>
+                            <option value="Info">💻 Informatik</option>
+                            <option value="Kunst">🎨 Kunst</option>
+                            <option value="Gemeinschaftskunde">🏛️ Gemeinschaftskunde</option>
+                            <option value="Spanisch">🇪🇸 Spanisch</option>
+                            <option value="Geographie">🌍 Geographie</option>
+                            <option value="Praxisunterricht">🛠️ Praxisorientierter Unterricht</option>
+                            <option value="Ethik">💭 Ethik</option>
+                            <option value="Andere">📌 Andere</option>
+                        </select>
+                        <button class="btn" onclick="filterPosts()">Filtern</button>
+                        <button class="btn" onclick="renderPosts()">Zurücksetzen</button>
+                    </div>
+                </div>
+                <div id="postsContainer"></div>
+            </div>
+
+            <!-- Post Tab -->
+            <div id="postTab" class="tab-content">
+                <div class="card">
+                    <h3>✏️ Neue Hausaufgabe / Lösung teilen</h3>
+                    <div class="form-group">
+                        <label>Titel</label>
+                        <input type="text" id="postTitle" placeholder="z.B. Mathe S. 42 Nr. 5">
+                    </div>
+                    <div class="form-group">
+                        <label>Fach</label>
+                        <select id="postSubject">
+                            <option value="Mathe">📐 Mathe</option>
+                            <option value="Deutsch">📖 Deutsch</option>
+                            <option value="Englisch">🇬🇧 Englisch</option>
+                            <option value="Physik">⚡ Physik</option>
+                            <option value="Chemie">🧪 Chemie</option>
+                            <option value="Bio">🧬 Biologie</option>
+                            <option value="Geschichte">🏛️ Geschichte</option>
+                            <option value="Info">💻 Informatik</option>
+                            <option value="Kunst">🎨 Kunst</option>
+                            <option value="Gemeinschaftskunde">🏛️ Gemeinschaftskunde</option>
+                            <option value="Spanisch">🇪🇸 Spanisch</option>
+                            <option value="Geographie">🌍 Geographie</option>
+                            <option value="Praxisunterricht">🛠️ Praxisorientierter Unterricht</option>
+                            <option value="Ethik">💭 Ethik</option>
+                            <option value="Andere">📌 Andere</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Inhalt (Lösung / Antwort / Hinweis)</label>
+                        <textarea id="postContent" placeholder="Schreibe hier deine Lösung..."></textarea>
+                    </div>
+                    <button class="btn" onclick="createPost()">📤 Posten</button>
+                </div>
+            </div>
+
+            <!-- Files Tab -->
+            <div id="filesTab" class="tab-content">
+                <div class="card">
+                    <h3>📎 Datei hochladen</h3>
+                    <input type="file" id="fileUpload" style="margin-bottom: 10px;">
+                    <button class="btn" onclick="uploadFile()">Hochladen</button>
+                </div>
+                <div id="filesContainer"></div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div id="chatTab" class="tab-content">
+                <div class="card">
+                    <h3>💬 Klassenchat</h3>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Nachricht schreiben...">
+                        <button class="btn" onclick="sendChatMessage()">Senden</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div id="adminTab" class="tab-content">
+                <div class="card">
+                    <h3>👥 Mitglieder verwalten</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>Name</th><th>Status</th><th>Aktion</th></tr>
+                        </thead>
+                        <tbody id="membersList"></tbody>
+                    </table>
+                </div>
+                <div class="card">
+                    <h3>🚫 Gebannte Benutzer</h3>
+                    <table class="admin-table">
+                        <thead><tr><th>Name</th><th>Aktion</th></tr></thead>
+                        <tbody id="bannedList"></tbody>
+                    </table>
+                </div>
+                <div class="card">
+                    <h3>📊 Statistiken</h3>
+                    <p>Mitglieder: <span id="statMembers">0</span></p>
+                    <p>Posts: <span id="statPosts">0</span></p>
+                    <p>Dateien: <span id="statFiles">0</span></p>
+                    <p>Chat-Nachrichten: <span id="statChatMessages">0</span></p>
+                    <button class="btn btn-danger" onclick="clearAllData()">⚠️ ALLE DATEN LÖSCHEN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // DATENSTRUKTUR
+    // ============================================
+    let currentUser = null;
+    let posts = [];
+    let files = [];
+    let members = [];
+    let bannedUsers = [];
+    let chatMessages = [];
+    let nextPostId = 1;
+    let nextFileId = 1;
+
+    // ============================================
+    // SPEICHERN / LADEN (localStorage)
+    // ============================================
+    function saveData() {
+        const data = { posts, files, members, bannedUsers, chatMessages, nextPostId, nextFileId };
+        localStorage.setItem('hausaufgaben_data', JSON.stringify(data));
+    }
+
+    function loadData() {
+        const saved = localStorage.getItem('hausaufgaben_data');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                posts = data.posts || [];
+                files = data.files || [];
+                members = data.members || [];
+                bannedUsers = data.bannedUsers || [];
+                chatMessages = data.chatMessages || [];
+                nextPostId = data.nextPostId || 1;
+                nextFileId = data.nextFileId || 1;
+            } catch(e) {}
+        }
+    }
+
+    // ============================================
+    // REGISTRIERUNG
+    // ============================================
+    function showRegister() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+    }
+
+    function showLogin() {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+    }
+
+    function register() {
+        const name = document.getElementById('regName').value.trim();
+        const password = document.getElementById('regPassword').value.trim();
+        const confirm = document.getElementById('regPasswordConfirm').value.trim();
+
+        if (!name || !password) {
+            alert("Bitte Name und Passwort eingeben!");
+            return;
+        }
+        if (password.length < 4) {
+            alert("Passwort muss mindestens 4 Zeichen lang sein!");
+            return;
+        }
+        if (password !== confirm) {
+            alert("Passwörter stimmen nicht überein!");
+            return;
+        }
+        if (members.find(m => m.name === name)) {
+            alert("Dieser Name existiert bereits! Bitte wähle einen anderen.");
+            return;
+        }
+
+        // Admin-Regel: Name "KLYM" wird Admin
+        const isAdmin = (name === "KLYM");
+
+        members.push({
+            name: name,
+            password: password,
+            isAdmin: isAdmin
+        });
+
+        saveData();
+
+        // Automatisch einloggen
+        currentUser = {
+            name: name,
+            password: password,
+            isAdmin: isAdmin
+        };
+
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+        document.getElementById('userNameDisplay').innerHTML = `👤 ${name} ${currentUser.isAdmin ? '(Admin)' : ''}`;
+
+        if (currentUser.isAdmin) {
+            document.getElementById('adminTabBtn').style.display = 'block';
+        } else {
+            document.getElementById('adminTabBtn').style.display = 'none';
+        }
+
+        renderAll();
+        renderChatMessages();
+
+        alert(isAdmin ? "✅ Du bist Admin! Willkommen." : "✅ Registrierung erfolgreich!");
+
+        document.getElementById('regName').value = '';
+        document.getElementById('regPassword').value = '';
+        document.getElementById('regPasswordConfirm').value = '';
+    }
+
+    // ============================================
+    // LOGIN
+    // ============================================
+    function login() {
+        const name = document.getElementById('loginName').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+
+        if (!name || !password) {
+            alert("Bitte Name und Passwort eingeben!");
+            return;
+        }
+
+        if (bannedUsers.find(b => b.name.toLowerCase() === name.toLowerCase())) {
+            alert("❌ Du wurdest gebannt! Kontaktiere den Admin.");
+            return;
+        }
+
+        let member = members.find(m => m.name === name && m.password === password);
+        if (!member) {
+            alert("❌ Falscher Name oder falsches Passwort!");
+            return;
+        }
+
+        // Sicherheitsfall: Name "KLYM" ist immer Admin
+        if (name === "KLYM" && !member.isAdmin) {
+            member.isAdmin = true;
+            const index = members.findIndex(m => m.name === name);
+            if (index !== -1) members[index].isAdmin = true;
+            saveData();
+        }
+
+        currentUser = {
+            name: name,
+            password: password,
+            isAdmin: member.isAdmin
+        };
+
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+        document.getElementById('userNameDisplay').innerHTML = `👤 ${name} ${currentUser.isAdmin ? '(Admin)' : ''}`;
+
+        if (currentUser.isAdmin) {
+            document.getElementById('adminTabBtn').style.display = 'block';
+        } else {
+            document.getElementById('adminTabBtn').style.display = 'none';
+        }
+
+        renderAll();
+        renderChatMessages();
+    }
+
+    function logout() {
+        currentUser = null;
+        document.getElementById('loginScreen').style.display = 'block';
+        document.getElementById('mainApp').style.display = 'none';
+        document.getElementById('loginName').value = '';
+        document.getElementById('loginPassword').value = '';
+        showLogin();
+    }
+
+    // ============================================
+    // CHAT FUNKTIONEN
+    // ============================================
+    function sendChatMessage() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        if (bannedUsers.find(b => b.name === currentUser.name)) {
+            alert("❌ Du wurdest gebannt und kannst nicht chatten.");
+            return;
+        }
+
+        chatMessages.push({
+            author: currentUser.name,
+            text: text,
+            date: new Date().toLocaleString(),
+            timestamp: Date.now()
+        });
+
+        input.value = '';
+        saveData();
+        renderChatMessages();
+    }
+
+    function renderChatMessages() {
+        const container = document.getElementById('chatMessages');
+        if (!container) return;
+
+        if (chatMessages.length === 0) {
+            container.innerHTML = '<div style="text-align:center; color:#888;">📭 Noch keine Chat-Nachrichten. Schreib die erste!</div>';
+            return;
+        }
+
+        container.innerHTML = chatMessages.map(msg => `
+            <div class="chat-message">
+                <strong>${escapeHtml(msg.author)}</strong> <small>${msg.date}</small>
+                <div>${escapeHtml(msg.text)}</div>
+                ${currentUser && currentUser.isAdmin ? `<button class="btn btn-danger" style="margin-top:5px; padding:2px 8px; font-size:11px;" onclick="deleteChatMessage(${msg.timestamp})">🗑️ Löschen</button>` : ''}
+            </div>
+        `).join('');
+
+        // Automatisch nach unten scrollen
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function deleteChatMessage(timestamp) {
+        if (!currentUser || !currentUser.isAdmin) return;
+        if (confirm("Chat-Nachricht wirklich löschen?")) {
+            chatMessages = chatMessages.filter(m => m.timestamp !== timestamp);
+            saveData();
+            renderChatMessages();
+        }
+    }
+
+    // ============================================
+    // RENDER FUNCTIONS
+    // ============================================
+    function renderAll() {
+        renderPosts();
+        renderFiles();
+        renderChatMessages();
+        if (currentUser && currentUser.isAdmin) {
+            renderAdminPanel();
+            const statSpan = document.getElementById('statChatMessages');
+            if (statSpan) statSpan.innerText = chatMessages.length;
+        }
+    }
+
+    function renderPosts() {
+        const container = document.getElementById('postsContainer');
+        const filter = document.getElementById('subjectFilter').value;
+        let filtered = [...posts].reverse();
+        if (filter !== 'all') filtered = filtered.filter(p => p.subject === filter);
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="card text-center">📭 Noch keine Posts.</div>';
+            return;
+        }
+
+        container.innerHTML = filtered.map(post => `
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="subject-badge">${post.subject}</span>
+                        <span class="card-title"> ${post.title}</span>
+                    </div>
+                    <div class="card-meta">👤 ${post.author} | 🕐 ${post.date}</div>
+                </div>
+                <div class="card-content">${post.content.replace(/\n/g, '<br>')}</div>
+                ${post.fileName ? `<div><a href="${post.fileData}" download="${post.fileName}" class="btn btn-success">📎 ${post.fileName}</a></div>` : ''}
+                <div class="comments-section">
+                    <div class="flex" style="margin-bottom: 10px;">
+                        <input type="text" id="commentInput_${post.id}" placeholder="Kommentar..." style="flex:1;">
+                        <button class="btn" onclick="addComment(${post.id})">💬 Kommentieren</button>
+                    </div>
+                    ${post.comments?.length ? post.comments.map(c => `<div class="comment"><span class="comment-author">${c.author}:</span><div class="comment-text">${c.text}</div></div>`).join('') : '<div style="color:#888;">Keine Kommentare</div>'}
+                </div>
+                ${(currentUser.isAdmin || currentUser.name === post.author) ? `<div class="card-actions"><button class="btn btn-danger" onclick="deletePost(${post.id})">🗑️ Löschen</button></div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function renderFiles() {
+        const container = document.getElementById('filesContainer');
+        if (!files.length) {
+            container.innerHTML = '<div class="card">📭 Keine Dateien</div>';
+            return;
+        }
+        container.innerHTML = files.map(file => `
+            <div class="file-item">
+                <div><strong>📎 ${file.name}</strong><br><span class="file-name">👤 ${file.author} | 🕐 ${file.date}</span></div>
+                <div class="flex">
+                    <a href="${file.data}" download="${file.name}" class="btn btn-success">⬇️ Download</a>
+                    ${(currentUser.isAdmin || currentUser.name === file.author) ? `<button class="btn btn-danger" onclick="deleteFile(${file.id})">🗑️</button>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderAdminPanel() {
+        const membersList = document.getElementById('membersList');
+        membersList.innerHTML = members.map(m => `
+            <tr>
+                <td>${m.name} ${m.isAdmin ? '(Admin)' : ''}</td>
+                <td>${m.isAdmin ? '👑 Admin' : '👤 Mitglied'}</td>
+                <td>${!m.isAdmin ? `<button class="btn btn-danger" onclick="banMember('${m.name}')">🚫 Bannen</button>` : '-'}</td>
+            </tr>
+        `).join('');
+
+        document.getElementById('bannedList').innerHTML = bannedUsers.map(b => `
+            <tr><td>${b.name}</td><td><button class="btn btn-success" onclick="unbanMember('${b.name}')">🔓 Entbannen</button></td></tr>
+        `).join('');
+
+        document.getElementById('statMembers').innerText = members.length;
+        document.getElementById('statPosts').innerText = posts.length;
+        document.getElementById('statFiles').innerText = files.length;
+        document.getElementById('statChatMessages').innerText = chatMessages.length;
+    }
+
+    // ============================================
+    // POST FUNCTIONS
+    // ============================================
+    function createPost() {
+        const title = document.getElementById('postTitle').value.trim();
+        const subject = document.getElementById('postSubject').value;
+        const content = document.getElementById('postContent').value.trim();
+        if (!title || !content) return alert("Bitte Titel und Inhalt eingeben!");
+
+        posts.push({
+            id: nextPostId++, title, subject, content,
+            author: currentUser.name, date: new Date().toLocaleString(),
+            comments: []
+        });
+
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postContent').value = '';
+        saveData();
+        renderPosts();
+        document.querySelector('[data-tab="feed"]').click();
+        alert("✅ Post erstellt!");
+    }
+
+    function addComment(postId) {
+        const input = document.getElementById(`commentInput_${postId}`);
+        const text = input.value.trim();
+        if (!text) return;
+        const post = posts.find(p => p.id === postId);
+        if (post) {
+            post.comments = post.comments || [];
+            post.comments.push({ author: currentUser.name, text, date: new Date().toLocaleString() });
+            input.value = '';
+            saveData();
+            renderPosts();
+        }
+    }
+
+    function deletePost(id) {
+        if (confirm("Post löschen?")) posts = posts.filter(p => p.id !== id);
+        saveData();
+        renderPosts();
+    }
+
+    function uploadFile() {
+        const file = document.getElementById('fileUpload').files[0];
+        if (!file) return alert("Datei auswählen!");
+        const reader = new FileReader();
+        reader.onload = e => {
+            files.push({
+                id: nextFileId++, name: file.name, data: e.target.result,
+                author: currentUser.name, date: new Date().toLocaleString()
+            });
+            document.getElementById('fileUpload').value = '';
+            saveData();
+            renderFiles();
+            alert("✅ Datei hochgeladen!");
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function deleteFile(id) {
+        if (confirm("Datei löschen?")) files = files.filter(f => f.id !== id);
+        saveData();
+        renderFiles();
+    }
+
+    function banMember(name) {
+        if (!confirm(`${name} wirklich bannen?`)) return;
+        const member = members.find(m => m.name === name);
+        if (member && !member.isAdmin) {
+            members = members.filter(m => m.name !== name);
+            bannedUsers.push({ name });
+            saveData();
+            renderAdminPanel();
+        } else if (member && member.isAdmin) {
+            alert("Admin kann nicht gebannt werden!");
+        } else {
+            alert("Benutzer nicht gefunden.");
+        }
+    }
+
+    function unbanMember(name) {
+        bannedUsers = bannedUsers.filter(b => b.name !== name);
+        saveData();
+        renderAdminPanel();
+    }
+
+    function clearAllData() {
+        if (!confirm("⚠️ ALLE Daten löschen? (Admin bleibt)")) return;
+        posts = [];
+        files = [];
+        bannedUsers = [];
+        chatMessages = [];
+        const admin = members.find(m => m.isAdmin);
+        members = admin ? [admin] : [];
+        nextPostId = 1;
+        nextFileId = 1;
+        saveData();
+        renderAll();
+        alert("✅ Alle Daten gelöscht!");
+    }
+
+    function filterPosts() { renderPosts(); }
+
+    // ============================================
+    // HELPER
+    // ============================================
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // ============================================
+    // TABS
+    // ============================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`${tabId}Tab`).classList.add('active');
+            if (tabId === 'admin' && currentUser?.isAdmin) renderAdminPanel();
+            if (tabId === 'files') renderFiles();
+            if (tabId === 'feed') renderPosts();
+            if (tabId === 'chat') renderChatMessages();
+        });
+    });
+
+    // ============================================
+    // INIT
+    // ============================================
+    loadData();
+</script>
+</body>
+</html>
